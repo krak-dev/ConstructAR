@@ -1,0 +1,281 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+/* ─── Design Tokens ────────────────────────────────────────────────────── */
+@theme {
+  --color-neon-blue:       #00d4ff;
+  --color-neon-blue-dim:   #00d4ff66;
+  --color-neon-green:      #00ff88;
+  --color-neon-yellow:     #ffd600;
+  --color-neon-red:        #ff4060;
+  --color-neon-purple:     #a855f7;
+  --color-glass-bg:        rgba(10, 12, 20, 0.65);
+  --color-glass-border:    rgba(0, 212, 255, 0.15);
+  --color-glass-highlight: rgba(0, 212, 255, 0.08);
+  --font-sans:  'Inter', system-ui, sans-serif;
+  --font-mono:  'JetBrains Mono', monospace;
+}
+
+/* ─── Reset ────────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  background: #050510;
+  color: white;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Prevent native touch behaviours interfering with gesture lib */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ─── Glassmorphism ────────────────────────────────────────────────────── */
+.glass {
+  background: var(--color-glass-bg);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  border: 1px solid var(--color-glass-border);
+  border-radius: 16px;
+}
+
+.glass-sm {
+  background: var(--color-glass-bg);
+  backdrop-filter: blur(12px) saturate(1.2);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  border: 1px solid var(--color-glass-border);
+  border-radius: 12px;
+}
+
+/* ─── Neon Glow ────────────────────────────────────────────────────────── */
+.neon-glow {
+  box-shadow:
+    0 0 15px rgba(0, 212, 255, 0.15),
+    0 0 30px rgba(0, 212, 255, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.neon-text {
+  text-shadow: 0 0 10px rgba(0, 212, 255, 0.5), 0 0 20px rgba(0, 212, 255, 0.2);
+}
+
+/* ─── Animations ───────────────────────────────────────────────────────── */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0);    }
+}
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0);     }
+}
+@keyframes pulse-ring {
+  0%   { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.animate-fade-in-up    { animation: fade-in-up    0.35s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-slide-in-right{ animation: slide-in-right 0.35s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-slide-in-left { animation: slide-in-left  0.35s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-spin          { animation: spin 1s linear infinite; }
+
+/* ─── Custom Range Slider ──────────────────────────────────────────────── */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  background: linear-gradient(90deg, #00d4ff22, #00d4ff55);
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #00d4ff;
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.6), 0 0 4px rgba(0, 212, 255, 0.8);
+  cursor: pointer;
+  border: 2px solid #fff;
+  transition: transform 0.15s ease;
+}
+input[type="range"]::-webkit-slider-thumb:hover,
+input[type="range"]::-webkit-slider-thumb:active {
+  transform: scale(1.2);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #00d4ff;
+  border: 2px solid #fff;
+  cursor: pointer;
+}
+
+/* ─── Vertical Ghost Slider ────────────────────────────────────────────── */
+.ghost-track {
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ghost-range-vertical {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  width: 6px !important;
+  height: 120px;
+  background: linear-gradient(180deg, #a855f733, #00d4ff55) !important;
+}
+.ghost-range-vertical::-webkit-slider-thumb {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+/* ─── Ghost Slider Layout ──────────────────────────────────────────────── */
+.ghost-slider-vertical {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--color-glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-glass-border);
+  border-radius: 20px;
+  padding: 10px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: slide-in-left 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.ghost-slider-horizontal {
+  display: none;
+}
+
+/* ─── Layer Toggles Panel ──────────────────────────────────────────────── */
+.layer-toggles-panel {
+  background: var(--color-glass-bg);
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  border: 1px solid var(--color-glass-border);
+  border-radius: 14px;
+  padding: 10px;
+  min-width: 110px;
+  animation: slide-in-right 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ─── Inspect / Progress Panel Wrappers ────────────────────────────────── */
+.inspect-panel-wrapper,
+.progress-panel-wrapper {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 280px;
+  max-height: calc(100% - 16px);
+  overflow-y: auto;
+}
+.inspect-panel,
+.progress-panel {
+  max-height: calc(100vh - 200px);
+}
+.progress-panel {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 180px);
+}
+
+/* ─── Timeline Panel ───────────────────────────────────────────────────── */
+.timeline-panel {
+  width: 100%;
+}
+
+/* ─── Scrollbar ────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0, 212, 255, 0.3); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0, 212, 255, 0.5); }
+
+/* ─── Status Badge ─────────────────────────────────────────────────────── */
+.status-completed  { color: #00ff88; }
+.status-in-progress{ color: #ffd600; }
+.status-pending    { color: #ff4060; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE — Mobile Portrait  (≤ 640px)
+══════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 640px) {
+  /* Ghost slider: switch to horizontal compact bar at top */
+  .ghost-slider-vertical {
+    display: none;
+  }
+  .ghost-slider-horizontal {
+    display: flex;
+    position: absolute;
+    top: 64px;
+    left: 8px;
+    right: 8px;
+  }
+
+  /* Layer toggles: horizontal scrollable row under header */
+  .layer-toggles-panel {
+    min-width: unset;
+    width: 100%;
+    max-width: 100%;
+    padding: 6px 8px;
+  }
+  .layer-toggles-panel > div:last-child {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 6px;
+    flex-wrap: nowrap;
+    padding-bottom: 2px;
+  }
+  .layer-toggles-panel button {
+    flex-shrink: 0;
+    min-width: 56px;
+    justify-content: center;
+    font-size: 9px;
+  }
+
+  /* Inspect / Progress panels: full width at bottom, partial height */
+  .inspect-panel-wrapper,
+  .progress-panel-wrapper {
+    top: auto;
+    bottom: 76px;
+    right: 8px;
+    left: 8px;
+    width: auto;
+    max-height: 55vh;
+  }
+
+  /* Progress panel: shorter on mobile */
+  .progress-panel {
+    max-height: 50vh;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE — Tablet Landscape  (641px – 1023px)
+══════════════════════════════════════════════════════════════════════════ */
+@media (min-width: 641px) and (max-width: 1023px) {
+  .inspect-panel-wrapper,
+  .progress-panel-wrapper {
+    width: 260px;
+  }
+}
